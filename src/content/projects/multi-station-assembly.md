@@ -41,7 +41,6 @@ Make a mobile-base humanoid robot complete a multi-station assembly task on its 
 2. **Segmentation.** I replaced the markers with SAM 3 object segmentation.
 3. **Learned policies.** I trained ACT policies for each pick-and-place step from exoskeleton teleoperation demonstrations. Data preprocessing gave about a 3× gain in success rate, and temporal ensembling made the executed actions more stable.
 4. **Hardware fix.** Some workpieces were too wide for the stock gripper. I designed and 3D-printed extensions that widen its opening.
-5. **Force-aware learning.** I reviewed recent force- and tactile-aware VLA and ACT work (ForceVLA, Tactile-VLA, ViTacFormer) and implemented selected ideas in the project's learning pipeline.
 
 ## Results
 
