@@ -4,15 +4,16 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Entries from '../components/Entries.astro';
+import { fileOrder } from '../lib/fileOrder';
 import headshot from '../assets/headshot.jpg';
 import hero from '../assets/projects/assembly-setup.jpg';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const experience = await getCollection('experience');
-const education = await getCollection('education');
-const volunteering = await getCollection('volunteering');
-const certificates = await getCollection('certificates');
-const skills = await getCollection('skills');
+const experience = fileOrder(await getCollection('experience'), 'src/data/experience.yaml');
+const education = fileOrder(await getCollection('education'), 'src/data/education.yaml');
+const volunteering = fileOrder(await getCollection('volunteering'), 'src/data/volunteering.yaml');
+const certificates = fileOrder(await getCollection('certificates'), 'src/data/certificates.yaml');
+const skills = fileOrder(await getCollection('skills'), 'src/data/skills.yaml');
 const base = import.meta.env.BASE_URL;
 const resume = `${base}Hyunwook-Park-Resume.pdf`;
 ---
@@ -23,7 +24,7 @@ const resume = `${base}Hyunwook-Park-Resume.pdf`;
   <section class="hero" aria-labelledby="intro">
     <div class="hero-text">
       <div class="who">
-        <Image src={headshot} alt="Portrait of Hyunwook Park" width={88} height={88} class="headshot" />
+        <Image src={headshot} alt="Portrait of Hyunwook Park" width={88} height={88} densities={[1, 2]} class="headshot" />
         <div>
           <h1 id="intro">Hyunwook (Ian) Park</h1>
           <p class="mono muted">Robotics · Electrical Engineering, NUS · Singapore</p>
@@ -48,7 +49,7 @@ const resume = `${base}Hyunwook-Park-Resume.pdf`;
     </div>
     <figure class="hero-fig">
       <Image src={hero} alt="The humanoid robot I worked on at A*STAR ARTC, between three assembly workstations, with a dexterous hand and a parallel gripper." widths={[480, 800, 1200]} sizes="(min-width: 900px) 480px, 100vw" loading="eager" />
-      <figcaption><span class="mono">Fig. 1</span> The multi-station assembly setup from my internship.</figcaption>
+      <figcaption><span class="mono">Fig. 1</span> Mobile-base humanoid with a dexterous hand and a gripper, in the three-station assembly cell I worked on at A*STAR ARTC (2026).</figcaption>
     </figure>
   </section>
 
