@@ -109,7 +109,7 @@ The site links to the issuer's verification page and doesn't host certificate im
 
 - Put raw files in `assets-inbox/`. It is git-ignored and must never be committed.
 - Before adding an image to `src/assets/`, strip its metadata. Re-saving the pixels does this, e.g. with Python Pillow.
-  Blur logos or anything confidential.
+  Cover anything confidential with a flat patch.
 - Videos: keep them short and compressed, remove the audio track, and strip metadata.
   Use `ffmpeg -i in.mp4 -an -map_metadata -1 -c:v libx264 -crf 26 -movflags +faststart out.mp4`.
   Prefer YouTube for anything long.
