@@ -1,4 +1,7 @@
 ---
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
 import '../styles/global.css';
 
 interface Props { title: string; description: string; image?: string }
@@ -28,7 +31,6 @@ const base = import.meta.env.BASE_URL;
       // Apply a saved theme before paint; otherwise CSS follows the system setting.
       const t = localStorage.getItem('theme');
       if (t) document.documentElement.dataset.theme = t;
-      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
     </script>
   </head>
   <body>
@@ -62,16 +64,6 @@ const base = import.meta.env.BASE_URL;
         root.dataset.theme = dark ? 'light' : 'dark';
         localStorage.setItem('theme', root.dataset.theme);
       });
-      // Section parts rise in once, staggered: heading, then text, then pictures.
-      if (document.documentElement.classList.contains('motion')) {
-        const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-        document.querySelectorAll('main > section > *, main > section > * > *, .cards > *, .lines > *, .prose > *, .media > *').forEach((el) => {
-          if (el.closest('.hero') || el.children.length > 8) return;
-          el.dataset.reveal = '';
-          el.style.transitionDelay = `${Math.min([...el.parentElement.children].indexOf(el), 4) * 70}ms`;
-          io.observe(el);
-        });
-      }
       // Looping clips play muted unless the visitor prefers reduced motion; then they keep their controls.
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.querySelectorAll('video[data-loop]').forEach((v) => { v.controls = false; v.play().catch(() => (v.controls = true)); });

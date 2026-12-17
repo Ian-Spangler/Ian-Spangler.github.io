@@ -12,7 +12,7 @@ coverAlt: The Medi-Buddy robot, a white 3D-printed body on a black mecanum-wheel
 gallery:
   - src: ../../assets/projects/medi-buddy-cad.png
     alt: CAD render of the Medi-Buddy robot body from the front and back.
-    caption: CAD of the robot body (designed by a teammate).
+    caption: CAD of the robot body (designed by a teammate)
 youtube:
   - id: SJN8LofmymE
     title: Medi-Buddy driving
