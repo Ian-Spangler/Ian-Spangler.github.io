@@ -1,13 +1,14 @@
 ---
 // Click-to-load: shows the thumbnail (from i.ytimg.com) and loads the YouTube player only after a click. Without JS it is a plain link.
-interface Props { id: string; title: string; vertical?: boolean }
-const { id, title, vertical = false } = Astro.props;
+import { type Lang, ui } from '../lib/i18n';
+interface Props { id: string; title: string; vertical?: boolean; lang: Lang }
+const { id, title, vertical = false, lang } = Astro.props;
 ---
 <figure class:list={['yt', { 'yt-vertical': vertical }]}>
   <a class="yt-link" href={`https://www.youtube.com/watch?v=${id}`} data-yt={id} data-title={title}>
     <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" />
     <span class="yt-play" aria-hidden="true">▶</span>
-    <span class="visually-hidden">Play video: {title}</span>
+    <span class="visually-hidden">{ui[lang].playVideo} {title}</span>
   </a>
   <figcaption>{title} <span class="muted">(YouTube)</span></figcaption>
 </figure>

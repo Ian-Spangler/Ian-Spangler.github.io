@@ -39,6 +39,20 @@ Content is separate from layout. You should never need to edit `src/pages`, `src
 YAML entries appear on the page in the order they are written in the file. Every entry needs a unique `id`.
 If a field is wrong or missing, `npm run build` fails and names the file and field (the schema is in `src/content.config.ts`).
 
+## English and Korean
+
+Every page exists in both languages. English is at `/`, Korean is under `/ko/`, and the button in the header
+switches to the same page in the other language.
+
+| What | English | Korean |
+|---|---|---|
+| Projects | `src/content/projects/<id>.md` | `src/content/projects/ko/<id>.md` (same file name) |
+| Data | `src/data/<name>.yaml` | `src/data/ko/<name>.yaml` (same ids, same order) |
+| Interface text (buttons, headings, captions) | `src/lib/i18n.ts`, `ui.en` | `src/lib/i18n.ts`, `ui.ko` |
+
+When you add or change something, update both files. In a Korean project file, image paths need one more `../`
+(for example `../../../assets/projects/my-photo.jpg`). The architecture diagrams and the resume PDF are English only.
+
 ## Add a project
 
 1. Create `src/content/projects/<short-id>.md`. The file name becomes the URL: `/projects/<short-id>/`.

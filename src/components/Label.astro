@@ -1,10 +1,12 @@
 ---
 // One plain line: category, team and status, e.g. "Personal / academic · Team project · 6 people".
-interface Props { category: 'workplace' | 'personal-academic'; status?: 'done' | 'upcoming'; team?: string }
-const { category, status, team } = Astro.props;
-const parts = [team, status === 'upcoming' ? 'Upcoming' : undefined].filter(Boolean);
+import { type Lang, ui } from '../lib/i18n';
+interface Props { category: 'workplace' | 'personal-academic'; status?: 'done' | 'upcoming'; team?: string; lang: Lang }
+const { category, status, team, lang } = Astro.props;
+const t = ui[lang];
+const parts = [team, status === 'upcoming' ? t.upcoming : undefined].filter(Boolean);
 ---
 <p class="kind">
-  <span class={`kind-${category}`}>{category === 'workplace' ? 'Workplace' : 'Personal / academic'}</span>
+  <span class={`kind-${category}`}>{category === 'workplace' ? t.workplace : t.personal}</span>
   {parts.map((p) => <span> · {p}</span>)}
 </p>

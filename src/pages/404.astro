@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Page not found · Hyunwook (Ian) Park" description="This page does not exist.">
+<Base title="Page not found · Hyunwook (Ian) Park" description="This page does not exist." switcher={false}>
   <section class="notfound">
     <p class="muted">Error 404</p>
     <h1>Page not found</h1>
     <p>The page you were looking for doesn't exist. <a href={import.meta.env.BASE_URL}>Go to the home page</a>.</p>
+    <p lang="ko">찾으시는 페이지가 없습니다. <a href={`${import.meta.env.BASE_URL}ko/`}>한국어 홈으로 가기</a></p>
   </section>
 </Base>

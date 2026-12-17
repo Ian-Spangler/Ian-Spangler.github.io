@@ -2,12 +2,13 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import Label from './Label.astro';
+import { type Lang, ui, path, slugOf } from '../lib/i18n';
 // lead: full-width feature (first project). card: photo card. line: text-only entry (no cover image).
-interface Props { project: CollectionEntry<'projects'>; variant: 'lead' | 'card' | 'line' }
-const { project, variant } = Astro.props;
+interface Props { project: CollectionEntry<'projects'>; variant: 'lead' | 'card' | 'line'; lang: Lang }
+const { project, variant, lang } = Astro.props;
 const d = project.data;
 const title = d.shortTitle ?? d.title;
-const href = `${import.meta.env.BASE_URL}projects/${project.id}/`;
+const href = path(lang, `projects/${slugOf(project.id)}/`);
 ---
 {variant === 'lead' && (
   <article class="lead project-item" data-cat={d.category}>
@@ -21,11 +22,11 @@ const href = `${import.meta.env.BASE_URL}projects/${project.id}/`;
     </div>
     <div class="lead-text">
       <h3><a href={href}>{title}</a></h3>
-      <Label category={d.category} status={d.status} team={d.team} />
+      <Label category={d.category} status={d.status} team={d.team} lang={lang} />
       <p>{d.summary}</p>
       <p class="muted">{d.org}{d.period && ` · ${d.period}`}</p>
       {d.tags.length > 0 && <p class="tags">{d.tags.join(' · ')}</p>}
-      <p><a class="btn" href={href}>Read the project</a></p>
+      <p><a class="btn" href={href}>{ui[lang].readProject}</a></p>
     </div>
   </article>
 )}
@@ -34,7 +35,7 @@ const href = `${import.meta.env.BASE_URL}projects/${project.id}/`;
     {d.cover && <Image src={d.cover} alt={d.coverAlt ?? ''} widths={[400, 720]} sizes="(min-width: 760px) 600px, 100vw" class="card-img" />}
     <div class="card-body">
       <h3><a href={href}>{title}</a></h3>
-      <Label category={d.category} status={d.status} team={d.team} />
+      <Label category={d.category} status={d.status} team={d.team} lang={lang} />
       <p>{d.summary}</p>
       <p class="muted">{d.org}{d.period && ` · ${d.period}`}</p>
       {d.tags.length > 0 && <p class="tags">{d.tags.join(' · ')}</p>}
@@ -45,6 +46,6 @@ const href = `${import.meta.env.BASE_URL}projects/${project.id}/`;
   <li class="line project-item" data-cat={d.category}>
     <h3><a href={href}>{title}</a></h3>
     <p>{d.summary}</p>
-    <Label category={d.category} status={d.status} team={d.team} />
+    <Label category={d.category} status={d.status} team={d.team} lang={lang} />
   </li>
 )}

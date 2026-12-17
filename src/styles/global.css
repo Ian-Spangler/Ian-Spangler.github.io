@@ -227,3 +227,18 @@ figcaption, .caption { font-size: var(--t-small); color: var(--muted); margin: 0
 
 /* Signature: the orange "my work" mark from the diagrams, only where the page says what I did */
 .prose h2#my-role::before { content: ''; display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.75rem; background: var(--accent-soft); outline: 2px solid var(--accent); outline-offset: -2px; vertical-align: 0.05em; }
+
+/* Language switch: a quiet control next to the theme toggle, visible at every width */
+.lang-switch { display: grid; place-items: center; height: 2.5rem; padding: 0 0.75rem; background: var(--surface); color: var(--ink); text-decoration: none; font-size: var(--t-small); font-weight: 500; transition: color 150ms var(--ease); }
+.lang-switch:hover { color: var(--accent); }
+
+/* Korean: Plex Sans for Latin, Plex Sans KR for Hangul; break between words, looser leading,
+   heavier headings (Hangul strokes are dense) and almost no negative tracking */
+:root:lang(ko) { --sans: 'IBM Plex Sans', 'IBM Plex Sans KR', system-ui, sans-serif; }
+:lang(ko) body, body:lang(ko) { line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
+:lang(ko) h1, :lang(ko) h2, :lang(ko) h3, :lang(ko) .footer-name, :lang(ko) .big-link { font-weight: 700; text-wrap: balance; }
+:lang(ko) h1, :lang(ko) .footer-name { letter-spacing: -0.02em; line-height: 1.15; }
+:lang(ko) h2, :lang(ko) .big-link { letter-spacing: -0.01em; }
+:lang(ko) .statement { max-width: 24em; line-height: 1.45; }
+:lang(ko) strong { font-weight: 700; }
+:lang(ko) figcaption, :lang(ko) .caption, :lang(ko) p { text-wrap: pretty; }

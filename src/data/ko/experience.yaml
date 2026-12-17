@@ -1,0 +1,17 @@
+# Korean version of ../experience.yaml. Keep the same ids and order.
+- id: astar-artc
+  title: 로보틱스 인턴
+  org: A*STAR 첨단재제조기술센터 (ARTC)
+  place: Autonomous Systems & Robotics 그룹 · 싱가포르
+  period: 2026년 6월 – 12월
+  project: multi-station-assembly
+  points:
+    - 자율 다중 스테이션 조립을 위한 모바일 베이스 휴머노이드 로봇 개발에 참여했습니다.
+    - 로봇을 스크립트 동작에서 자율 조작으로 발전시킨 ROS 2 스택(드라이버, URDF 모델, MoveIt 2 플래닝, 내비게이션)을 구축했습니다.
+    - 전신 외골격 원격조작 시스템을 프로젝트에 맞게 적용하고 1,000개 이상의 시연 에피소드를 수집했습니다.
+    - 부품 픽앤플레이스용 ACT 정책을 학습·배포해 학습한 위치에서 성공률 90%, 처음 보는 위치에서 약 80%를 달성했습니다.
+- id: military
+  title: 미사일 발사대 운용병 (병역 의무)
+  org: 대한민국 육군
+  place: 대한민국
+  period: 2024년 3월 – 2025년 9월

@@ -1,0 +1,9 @@
+---
+import ProjectPage from '../../../views/ProjectPage.astro';
+import { projectsFor, slugOf } from '../../../lib/i18n';
+
+export async function getStaticPaths() {
+  return (await projectsFor('ko')).map((project) => ({ params: { id: slugOf(project.id) }, props: { project } }));
+}
+---
+<ProjectPage project={Astro.props.project} lang="ko" />

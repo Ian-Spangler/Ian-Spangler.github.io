@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Entries from '../components/Entries.astro';
+import { type Lang, ui, projectsFor, dataFor } from '../lib/i18n';
+import headshot from '../assets/headshot.jpg';
+import hero from '../assets/projects/assembly-setup.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const [lead, ...rest] = await projectsFor(lang);
+const cards = rest.filter((p) => p.data.cover);
+const lines = rest.filter((p) => !p.data.cover);
+const experience = await dataFor('experience', lang);
+const education = await dataFor('education', lang);
+const volunteering = await dataFor('volunteering', lang);
+const certificates = await dataFor('certificates', lang);
+const skills = await dataFor('skills', lang);
+const resume = `${import.meta.env.BASE_URL}Hyunwook-Park-Resume.pdf`; // English only
+---
+<Base lang={lang} title={t.title} description={t.description}>
+  <section class="hero" aria-labelledby="intro">
+    <figure class="hero-fig">
+      <Image src={hero} alt={t.heroAlt} widths={[480, 800, 1200, 1600]} sizes="(min-width: 900px) 60vw, 100vw" loading="eager" />
+      <figcaption>{t.heroCaption}</figcaption>
+    </figure>
+    <div class="hero-text">
+      <h1 id="intro">{t.name}</h1>
+      <p class="statement">{t.statement}</p>
+      <p>{t.intro}</p>
+      <ul class="actions">
+        <li><a class="btn btn-primary" href={resume} hreflang="en">{t.resume}</a></li>
+        <li><a class="btn" href="mailto:e1070578@u.nus.edu">{t.emailMe}</a></li>
+      </ul>
+      <p class="quiet-links"><a href="https://linkedin.com/in/hyunwook-park-ee/">LinkedIn</a><a href="https://github.com/Ian-Spangler">GitHub</a></p>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="h-projects">
+    <div class="section-head">
+      <h2 id="h-projects">{t.nav.projects}</h2>
+      <fieldset class="filter">
+        <legend class="visually-hidden">{t.filter}</legend>
+        <input type="radio" name="f" id="f-all" value="all" checked /><label for="f-all">{t.all}</label>
+        <input type="radio" name="f" id="f-work" value="workplace" /><label for="f-work">{t.workplace}</label>
+        <input type="radio" name="f" id="f-pa" value="personal-academic" /><label for="f-pa">{t.personal}</label>
+      </fieldset>
+    </div>
+    <ProjectCard project={lead} variant="lead" lang={lang} />
+    <div class="cards">{cards.map((p) => <ProjectCard project={p} variant="card" lang={lang} />)}</div>
+    {lines.length > 0 && <ul class="lines">{lines.map((p) => <ProjectCard project={p} variant="line" lang={lang} />)}</ul>}
+  </section>
+
+  <section id="experience" aria-labelledby="h-exp">
+    <h2 id="h-exp">{t.nav.experience}</h2>
+    <Entries entries={experience} lang={lang} />
+    <h3 class="subhead">{t.volunteering}</h3>
+    <Entries entries={volunteering} lang={lang} />
+  </section>
+
+  <section class="two-col" aria-label={t.eduCerts}>
+    <div id="education">
+      <h2>{t.nav.education}</h2>
+      <Entries entries={education} lang={lang} stacked />
+    </div>
+    <div id="certificates">
+      <h2>{t.certificates}</h2>
+      <ul class="certs">
+        {certificates.map(({ data: c }) => (
+          <li>
+            <h3>{c.url ? <a href={c.url}>{c.title}</a> : c.title}</h3>
+            <p class="muted">{c.issuer} · {c.date}</p>
+            {c.credentialId && <p class="small cred">{t.credential} {c.credentialId}</p>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills" class="field" aria-labelledby="h-skills">
+    <h2 id="h-skills">{t.nav.skills}</h2>
+    <dl class="skills">
+      {skills.map(({ data: s }) => (<div><dt>{s.group}</dt><dd>{s.items}</dd></div>))}
+    </dl>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="h-contact">
+    <h2 id="h-contact">{t.nav.contact}</h2>
+    <div class="contact-body">
+      <div>
+        <p class="statement">{t.contactText}</p>
+        <p class="big-link"><a href="mailto:e1070578@u.nus.edu">e1070578@u.nus.edu</a></p>
+      </div>
+      <div class="contact-card">
+        <Image src={headshot} alt={t.headshotAlt} width={160} height={160} densities={[1, 2]} class="headshot" />
+        <ul class="contact-links">
+          <li><a href={resume} hreflang="en">{t.resume}</a></li>
+          <li><a href="https://linkedin.com/in/hyunwook-park-ee/">LinkedIn</a></li>
+          <li><a href="https://github.com/Ian-Spangler">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

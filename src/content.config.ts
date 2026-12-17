@@ -5,7 +5,8 @@ import { z } from 'astro/zod';
 const link = z.object({ label: z.string(), url: z.string().url() });
 
 const projects = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/projects' }),
+  // projects/ko/*.md are the Korean versions
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
@@ -39,19 +40,26 @@ const entry = z.object({
 const experience = defineCollection({ loader: file('src/data/experience.yaml'), schema: entry });
 const volunteering = defineCollection({ loader: file('src/data/volunteering.yaml'), schema: entry });
 const education = defineCollection({ loader: file('src/data/education.yaml'), schema: entry });
-const certificates = defineCollection({
-  loader: file('src/data/certificates.yaml'),
-  schema: z.object({
-    title: z.string(),
-    issuer: z.string(),
-    date: z.string(),
-    credentialId: z.string().optional(),
-    url: z.string().url().optional(),
-  }),
+const certificate = z.object({
+  title: z.string(),
+  issuer: z.string(),
+  date: z.string(),
+  credentialId: z.string().optional(),
+  url: z.string().url().optional(),
 });
-const skills = defineCollection({
-  loader: file('src/data/skills.yaml'),
-  schema: z.object({ group: z.string(), items: z.string() }),
-});
+const skill = z.object({ group: z.string(), items: z.string() });
+const certificates = defineCollection({ loader: file('src/data/certificates.yaml'), schema: certificate });
+const skills = defineCollection({ loader: file('src/data/skills.yaml'), schema: skill });
 
-export const collections = { projects, experience, volunteering, education, certificates, skills };
+// Korean versions of the data files, in src/data/ko/ with the same ids.
+const ko = <S extends typeof entry | typeof certificate | typeof skill>(name: string, schema: S) =>
+  defineCollection({ loader: file(`src/data/ko/${name}.yaml`), schema });
+
+export const collections = {
+  projects, experience, volunteering, education, certificates, skills,
+  experienceKo: ko('experience', entry),
+  volunteeringKo: ko('volunteering', entry),
+  educationKo: ko('education', entry),
+  certificatesKo: ko('certificates', certificate),
+  skillsKo: ko('skills', skill),
+};

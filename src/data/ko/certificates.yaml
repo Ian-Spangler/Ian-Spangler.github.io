@@ -1,0 +1,13 @@
+# Certificate titles stay exactly as issued (English).
+- id: udemy-python
+  title: "100 Days of Code™: The Complete Python Pro Bootcamp"
+  issuer: Udemy (강사 Dr. Angela Yu)
+  date: 2025년 12월 26일
+  credentialId: UC-61e3c331-fc12-4f65-ab9f-7f134f80a593
+  url: https://www.udemy.com/certificate/UC-61e3c331-fc12-4f65-ab9f-7f134f80a593/
+- id: mos-expert
+  title: "Microsoft Office Specialist: Expert (Microsoft 365 Apps)"
+  issuer: Microsoft (Certiport 발급)
+  date: 2025년 8월 29일
+  credentialId: wnaow-4883
+  url: https://verify.certiport.com

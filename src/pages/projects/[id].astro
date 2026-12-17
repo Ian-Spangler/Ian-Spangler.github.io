@@ -1,60 +1,9 @@
 ---
-import { Image } from 'astro:assets';
-import { getCollection, render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import Label from '../../components/Label.astro';
-import YouTube from '../../components/YouTube.astro';
+import ProjectPage from '../../views/ProjectPage.astro';
+import { projectsFor } from '../../lib/i18n';
 
 export async function getStaticPaths() {
-  return (await getCollection('projects')).map((project) => ({ params: { id: project.id }, props: { project } }));
+  return (await projectsFor('en')).map((project) => ({ params: { id: project.id }, props: { project } }));
 }
-const { project } = Astro.props;
-const d = project.data;
-const { Content } = await render(project);
-const hasMedia = d.gallery.length > 0 || d.youtube.length > 0 || d.video || d.links.length > 0;
 ---
-<Base title={`${d.title} · Hyunwook (Ian) Park`} description={d.summary} image={d.cover?.src}>
-  <article class="project">
-    <header class="project-head">
-      <h1>{d.title}</h1>
-      <Label category={d.category} status={d.status} team={d.team} />
-      <p class="statement">{d.summary}</p>
-      <p class="muted">{d.org}{d.period && ` · ${d.period}`}</p>
-    </header>
-
-    {d.cover && (
-      <figure class="cover">
-        <Image src={d.cover} alt={d.coverAlt ?? ''} widths={[640, 1000, 1400]} sizes="(min-width: 1000px) 920px, 100vw" loading="eager" />
-      </figure>
-    )}
-
-    <div class="prose"><Content /></div>
-
-    {hasMedia && (
-      <section aria-labelledby="h-media">
-        <h2 id="h-media">Media and links</h2>
-        <div class="media">
-          {d.video && (
-            <figure>
-              <video controls muted playsinline preload="none" poster={d.video.poster.src} width={d.video.poster.width} height={d.video.poster.height}>
-                <source src={d.video.src} type="video/mp4" />
-              </video>
-              <figcaption>{d.video.caption}</figcaption>
-            </figure>
-          )}
-          {d.youtube.map((y) => <YouTube {...y} />)}
-          {d.gallery.map((g) => (
-            <figure>
-              <Image src={g.src} alt={g.alt} widths={[480, 900]} sizes="(min-width: 760px) 440px, 100vw" />
-              {g.caption && <figcaption>{g.caption}</figcaption>}
-            </figure>
-          ))}
-        </div>
-        {d.links.length > 0 && (
-          <ul class="links">{d.links.map((l) => <li><a href={l.url}>{l.label} →</a></li>)}</ul>
-        )}
-      </section>
-    )}
-    <p class="crumb back"><a href={`${import.meta.env.BASE_URL}#projects`}>← All projects</a></p>
-  </article>
-</Base>
+<ProjectPage project={Astro.props.project} lang="en" />
