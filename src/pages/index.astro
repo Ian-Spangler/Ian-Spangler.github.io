@@ -1,0 +1,113 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Entries from '../components/Entries.astro';
+import headshot from '../assets/headshot.jpg';
+import hero from '../assets/projects/assembly-setup.jpg';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const experience = await getCollection('experience');
+const education = await getCollection('education');
+const volunteering = await getCollection('volunteering');
+const certificates = await getCollection('certificates');
+const skills = await getCollection('skills');
+const base = import.meta.env.BASE_URL;
+const resume = `${base}Hyunwook-Park-Resume.pdf`;
+---
+<Base
+  title="Hyunwook (Ian) Park · Robotics, NUS"
+  description="Robotics-focused Electrical Engineering student at NUS. Humanoid manipulation, teleoperation and learned policies (ACT) on real robots. Aiming for a robotics master's or PhD in physical AI from Fall 2028."
+>
+  <section class="hero" aria-labelledby="intro">
+    <div class="hero-text">
+      <div class="who">
+        <Image src={headshot} alt="Portrait of Hyunwook Park" width={88} height={88} class="headshot" />
+        <div>
+          <h1 id="intro">Hyunwook (Ian) Park</h1>
+          <p class="mono muted">Robotics · Electrical Engineering, NUS · Singapore</p>
+        </div>
+      </div>
+      <p class="lede">
+        I'm a Year 3 Electrical Engineering student at NUS, specialising in robotics with a minor in Applied AI.
+        In 2026, at A*STAR ARTC, I built the ROS 2 stack for a mobile-base humanoid robot, collected 1,000+ teleoperation
+        episodes, and deployed learned ACT policies for autonomous multi-station assembly on the real robot.
+      </p>
+      <p>
+        I want to work on physical AI and robot learning: imitation learning, reinforcement learning and VLA models.
+        In particular, I'm interested in how learned policies can use force-torque data for contact-rich manipulation with
+        dexterous hands. I'm aiming to start a robotics master's or PhD in Fall 2028.
+      </p>
+      <ul class="actions">
+        <li><a class="btn btn-primary" href={resume}>Resume (PDF)</a></li>
+        <li><a class="btn" href="mailto:e1070578@u.nus.edu">e1070578@u.nus.edu</a></li>
+        <li><a class="btn" href="https://linkedin.com/in/hyunwook-park-ee/">LinkedIn</a></li>
+        <li><a class="btn" href="https://github.com/Ian-Spangler">GitHub</a></li>
+      </ul>
+    </div>
+    <figure class="hero-fig">
+      <Image src={hero} alt="The humanoid robot I worked on at A*STAR ARTC, between three assembly workstations, with a dexterous hand and a parallel gripper." widths={[480, 800, 1200]} sizes="(min-width: 900px) 480px, 100vw" loading="eager" />
+      <figcaption><span class="mono">Fig. 1</span> The multi-station assembly setup from my internship.</figcaption>
+    </figure>
+  </section>
+
+  <section id="projects" aria-labelledby="h-projects">
+    <h2 id="h-projects"><span class="num">01</span> Featured projects</h2>
+    <fieldset class="filter">
+      <legend class="visually-hidden">Filter projects</legend>
+      <input type="radio" name="f" id="f-all" value="all" checked /><label for="f-all">All</label>
+      <input type="radio" name="f" id="f-work" value="workplace" /><label for="f-work">Workplace</label>
+      <input type="radio" name="f" id="f-pa" value="personal-academic" /><label for="f-pa">Personal / Academic</label>
+    </fieldset>
+    <div class="cards">
+      {projects.map((p) => <ProjectCard project={p} />)}
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="h-exp">
+    <h2 id="h-exp"><span class="num">02</span> Experience</h2>
+    <Entries entries={experience} />
+  </section>
+
+  <section id="education" aria-labelledby="h-edu">
+    <h2 id="h-edu"><span class="num">03</span> Education</h2>
+    <Entries entries={education} />
+  </section>
+
+  <section id="certificates" aria-labelledby="h-cert">
+    <h2 id="h-cert"><span class="num">04</span> Certificates</h2>
+    <ul class="certs">
+      {certificates.map(({ data: c }) => (
+        <li>
+          <h3>{c.url ? <a href={c.url}>{c.title}</a> : c.title}</h3>
+          <p class="muted">{c.issuer} · {c.date}</p>
+          {c.credentialId && <p class="mono small">Credential ID: {c.credentialId}</p>}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="skills" aria-labelledby="h-skills">
+    <h2 id="h-skills"><span class="num">05</span> Skills</h2>
+    <dl class="skills">
+      {skills.map(({ data: s }) => (<><dt>{s.group}</dt><dd>{s.items}</dd></>))}
+    </dl>
+  </section>
+
+  <section id="volunteering" aria-labelledby="h-vol">
+    <h2 id="h-vol"><span class="num">06</span> Volunteering</h2>
+    <Entries entries={volunteering} />
+  </section>
+
+  <section id="contact" aria-labelledby="h-contact">
+    <h2 id="h-contact"><span class="num">07</span> Contact</h2>
+    <p>The best way to reach me is email. I'm happy to talk about research internships and graduate positions in robot learning.</p>
+    <ul class="actions">
+      <li><a class="btn btn-primary" href="mailto:e1070578@u.nus.edu">e1070578@u.nus.edu</a></li>
+      <li><a class="btn" href="https://linkedin.com/in/hyunwook-park-ee/">LinkedIn</a></li>
+      <li><a class="btn" href="https://github.com/Ian-Spangler">GitHub</a></li>
+      <li><a class="btn" href={resume}>Resume (PDF)</a></li>
+    </ul>
+  </section>
+</Base>

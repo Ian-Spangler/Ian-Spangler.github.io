@@ -1,0 +1,6 @@
+---
+interface Props { category: 'workplace' | 'personal-academic'; status?: 'done' | 'upcoming' }
+const { category, status } = Astro.props;
+---
+<span class={`label label-${category}`}>{category === 'workplace' ? 'Workplace' : 'Personal / Academic'}</span>
+{status === 'upcoming' && <span class="label label-upcoming">Upcoming</span>}

@@ -1,0 +1,29 @@
+---
+// Click-to-load: shows the thumbnail and only contacts YouTube after a click. Works as a plain link without JS.
+interface Props { id: string; title: string; vertical?: boolean }
+const { id, title, vertical = false } = Astro.props;
+---
+<figure class:list={['yt', { 'yt-vertical': vertical }]}>
+  <a class="yt-link" href={`https://www.youtube.com/watch?v=${id}`} data-yt={id} data-title={title}>
+    <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" />
+    <span class="yt-play" aria-hidden="true">▶</span>
+    <span class="visually-hidden">Play video: {title}</span>
+  </a>
+  <figcaption>{title} <span class="muted">(YouTube)</span></figcaption>
+</figure>
+<script is:inline>
+  document.querySelectorAll('a[data-yt]').forEach((a) => {
+    if (a.dataset.bound) return;
+    a.dataset.bound = '1';
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1`;
+      f.title = a.dataset.title;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      a.replaceWith(f);
+      f.focus();
+    });
+  });
+</script>
