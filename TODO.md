@@ -12,6 +12,13 @@ Facts that are missing or need checking. Nothing here is on the site yet.
 - [ ] **Service robot:** the brief mentioned "agent-to-agent AI agents", but none of your documents describe them. Left off; add it if it's accurate.
 - [ ] Other LinkedIn certificates (LinkedIn lists 6; the site shows 2 + the SeSAC completion) and education entries (LinkedIn lists 4).
 
+## Korean version
+- [ ] Read through every Korean page (`/ko/`). It was translated from the English and needs a native check, especially:
+  - the military role title "미사일 발사대 운용병": the official Korean name may differ
+  - technical terms kept in English or transliterated (덱스터러스 핸드, 픽앤플레이스, 시간적 앙상블)
+  - the hero line "실제 로봇을 위한 학습 기반 매니퓰레이션을 만듭니다"
+- [ ] The architecture diagrams and the resume PDF are English only. Add Korean versions if you want them.
+
 ## Privacy and security
 - [ ] `public/Hyunwook-Park-Resume.pdf` includes your phone number. Replace it with a version without the number if you don't want it public.
 - [ ] The public repo `Baby-Pup/Medi-Buddy-Server` contains `key.pem` and `cert.pem`. Remove them from history and rotate the key. After that, you can also link that repo from the service-robot page.
