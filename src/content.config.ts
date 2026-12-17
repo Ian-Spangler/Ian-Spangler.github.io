@@ -9,6 +9,7 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      shortTitle: z.string().optional(), // used on home-page cards when the full title is long
       summary: z.string(),
       category: z.enum(['workplace', 'personal-academic']),
       org: z.string(),

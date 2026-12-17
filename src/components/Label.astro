@@ -1,6 +1,10 @@
 ---
-interface Props { category: 'workplace' | 'personal-academic'; status?: 'done' | 'upcoming' }
-const { category, status } = Astro.props;
+// One plain line: category, team and status, e.g. "Personal / academic · Team project · 6 people".
+interface Props { category: 'workplace' | 'personal-academic'; status?: 'done' | 'upcoming'; team?: string }
+const { category, status, team } = Astro.props;
+const parts = [team, status === 'upcoming' ? 'Upcoming' : undefined].filter(Boolean);
 ---
-<span class={`label label-${category}`}>{category === 'workplace' ? 'Workplace' : 'Personal / Academic'}</span>
-{status === 'upcoming' && <span class="label label-upcoming">Upcoming</span>}
+<p class="kind">
+  <span class={`kind-${category}`}>{category === 'workplace' ? 'Workplace' : 'Personal / academic'}</span>
+  {parts.map((p) => <span> · {p}</span>)}
+</p>

@@ -1,5 +1,6 @@
 ---
 title: Autonomous Multi-Station Assembly with a Mobile-Base Humanoid Robot
+shortTitle: Autonomous assembly with a mobile humanoid
 summary: A mobile-base humanoid robot doing pick-and-place across three workstations and tool use with a dexterous hand, fully autonomously, on real hardware.
 category: workplace
 org: A*STAR ARTC (internship)

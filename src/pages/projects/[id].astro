@@ -15,12 +15,11 @@ const hasMedia = d.gallery.length > 0 || d.youtube.length > 0 || d.video || d.li
 ---
 <Base title={`${d.title} · Hyunwook (Ian) Park`} description={d.summary} image={d.cover?.src}>
   <article class="project">
-    <p class="crumb mono small"><a href={`${import.meta.env.BASE_URL}#projects`}>← All projects</a></p>
     <header class="project-head">
-      <p class="meta"><Label category={d.category} status={d.status} />{d.team && <span class="label">{d.team}</span>}</p>
       <h1>{d.title}</h1>
-      <p class="lede">{d.summary}</p>
-      <p class="mono small muted">{d.org}{d.period && ` · ${d.period}`}</p>
+      <Label category={d.category} status={d.status} team={d.team} />
+      <p class="statement">{d.summary}</p>
+      <p class="muted">{d.org}{d.period && ` · ${d.period}`}</p>
     </header>
 
     {d.cover && (
@@ -52,9 +51,10 @@ const hasMedia = d.gallery.length > 0 || d.youtube.length > 0 || d.video || d.li
           ))}
         </div>
         {d.links.length > 0 && (
-          <ul class="links">{d.links.map((l) => <li><a class="arrow" href={l.url}>{l.label}</a></li>)}</ul>
+          <ul class="links">{d.links.map((l) => <li><a href={l.url}>{l.label} →</a></li>)}</ul>
         )}
       </section>
     )}
+    <p class="crumb back"><a href={`${import.meta.env.BASE_URL}#projects`}>← All projects</a></p>
   </article>
 </Base>

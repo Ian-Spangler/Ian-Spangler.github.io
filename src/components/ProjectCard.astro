@@ -2,20 +2,49 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import Label from './Label.astro';
-interface Props { project: CollectionEntry<'projects'> }
-const { project } = Astro.props;
+// lead: full-width feature (first project). card: photo card. line: text-only entry (no cover image).
+interface Props { project: CollectionEntry<'projects'>; variant: 'lead' | 'card' | 'line' }
+const { project, variant } = Astro.props;
 const d = project.data;
+const title = d.shortTitle ?? d.title;
 const href = `${import.meta.env.BASE_URL}projects/${project.id}/`;
 ---
-<article class:list={['card', { 'card-upcoming': d.status === 'upcoming' }]} data-cat={d.category}>
-  {d.cover && (
-    <Image src={d.cover} alt={d.coverAlt ?? ''} widths={[400, 720]} sizes="(min-width: 760px) 520px, 100vw" class="card-img" />
-  )}
-  <div class="card-body">
-    <p class="meta"><Label category={d.category} status={d.status} />{d.team && <span class="label">{d.team.split('·')[0].trim()}</span>}</p>
-    <h3><a href={href}>{d.title}</a></h3>
+{variant === 'lead' && (
+  <article class="lead project-item" data-cat={d.category}>
+    <div class="lead-media">
+      {d.video ? (
+        <video data-loop muted loop playsinline controls preload="metadata" poster={d.video.poster.src} width={d.video.poster.width} height={d.video.poster.height} aria-label={d.video.caption}>
+          <source src={d.video.src} type="video/mp4" />
+        </video>
+      ) : d.cover && <Image src={d.cover} alt={d.coverAlt ?? ''} widths={[640, 1000]} sizes="(min-width: 900px) 640px, 100vw" />}
+      {d.video && <p class="caption">{d.video.caption}</p>}
+    </div>
+    <div class="lead-text">
+      <h3><a href={href}>{title}</a></h3>
+      <Label category={d.category} status={d.status} team={d.team} />
+      <p>{d.summary}</p>
+      <p class="muted">{d.org}{d.period && ` · ${d.period}`}</p>
+      {d.tags.length > 0 && <p class="tags">{d.tags.join(' · ')}</p>}
+      <p><a class="btn" href={href}>Read the project</a></p>
+    </div>
+  </article>
+)}
+{variant === 'card' && (
+  <article class="card project-item" data-cat={d.category}>
+    {d.cover && <Image src={d.cover} alt={d.coverAlt ?? ''} widths={[400, 720]} sizes="(min-width: 760px) 600px, 100vw" class="card-img" />}
+    <div class="card-body">
+      <h3><a href={href}>{title}</a></h3>
+      <Label category={d.category} status={d.status} team={d.team} />
+      <p>{d.summary}</p>
+      <p class="muted">{d.org}{d.period && ` · ${d.period}`}</p>
+      {d.tags.length > 0 && <p class="tags">{d.tags.join(' · ')}</p>}
+    </div>
+  </article>
+)}
+{variant === 'line' && (
+  <li class="line project-item" data-cat={d.category}>
+    <h3><a href={href}>{title}</a></h3>
     <p>{d.summary}</p>
-    <p class="mono small muted">{d.org}{d.period && ` · ${d.period}`}</p>
-    {d.tags.length > 0 && <ul class="tags">{d.tags.map((t) => <li>{t}</li>)}</ul>}
-  </div>
-</article>
+    <Label category={d.category} status={d.status} team={d.team} />
+  </li>
+)}

@@ -47,6 +47,7 @@ If a field is wrong or missing, `npm run build` fails and names the file and fie
    ```yaml
    ---
    title: My Project
+   shortTitle: Shorter card title    # optional, used on the home page if the title is long
    summary: One or two sentences shown on the card and in search results.
    category: personal-academic        # or: workplace
    org: Where it was done
@@ -67,6 +68,8 @@ If a field is wrong or missing, `npm run build` fails and names the file and fie
    ---
    ```
 
+   On the home page, the project with the lowest `order` is shown as the large feature. Projects with a `cover` image
+   become photo cards, and projects without one are listed as short text entries.
 3. Write the body with only the sections that have real content, in this order:
    `## Problem`, `## System overview`, `## My role`, `## Approach`, `## Results`, `## What I learned`.
    For team projects, keep "What the team built" separate from "My role".

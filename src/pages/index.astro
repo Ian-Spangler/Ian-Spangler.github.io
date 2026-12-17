@@ -9,6 +9,9 @@ import headshot from '../assets/headshot.jpg';
 import hero from '../assets/projects/assembly-setup.jpg';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const [lead, ...rest] = projects;
+const cards = rest.filter((p) => p.data.cover);
+const lines = rest.filter((p) => !p.data.cover);
 const experience = fileOrder(await getCollection('experience'), 'src/data/experience.yaml');
 const education = fileOrder(await getCollection('education'), 'src/data/education.yaml');
 const volunteering = fileOrder(await getCollection('volunteering'), 'src/data/volunteering.yaml');
@@ -22,93 +25,90 @@ const resume = `${base}Hyunwook-Park-Resume.pdf`;
   description="Robotics-focused Electrical Engineering student at NUS. Humanoid manipulation, teleoperation and learned policies (ACT) on real robots. Aiming for a robotics master's or PhD in physical AI from Fall 2028."
 >
   <section class="hero" aria-labelledby="intro">
+    <figure class="hero-fig">
+      <Image src={hero} alt="The humanoid robot I worked on at A*STAR ARTC, between three assembly workstations, with a dexterous hand and a parallel gripper." widths={[480, 800, 1200, 1600]} sizes="(min-width: 900px) 60vw, 100vw" loading="eager" />
+      <figcaption>Fig. 1 — Mobile-base humanoid with a dexterous hand and a gripper, in the three-station assembly cell I worked on at A*STAR ARTC (2026).</figcaption>
+    </figure>
     <div class="hero-text">
-      <div class="who">
-        <Image src={headshot} alt="Portrait of Hyunwook Park" width={88} height={88} densities={[1, 2]} class="headshot" />
-        <div>
-          <h1 id="intro">Hyunwook (Ian) Park</h1>
-          <p class="mono muted">Robotics · Electrical Engineering, NUS · Singapore</p>
-        </div>
-      </div>
-      <p class="lede">
-        I'm a Year 3 Electrical Engineering student at NUS, specialising in robotics with a minor in Applied AI.
-        In 2026, at A*STAR ARTC, I built the ROS 2 stack for a mobile-base humanoid robot, collected 1,000+ teleoperation
-        episodes, and deployed learned ACT policies for autonomous multi-station assembly on the real robot.
-      </p>
+      <h1 id="intro">Hyunwook (Ian) Park</h1>
+      <p class="statement">I build learning-based manipulation for real robots. Electrical Engineering (Robotics) at NUS, Singapore.</p>
       <p>
-        I want to work on physical AI and robot learning: imitation learning, reinforcement learning and VLA models.
-        In particular, I'm interested in how learned policies can use force-torque data for contact-rich manipulation with
-        dexterous hands. I'm aiming to start a robotics master's or PhD in Fall 2028.
+        In 2026, at A*STAR ARTC, I built the ROS 2 stack for a mobile-base humanoid, collected 1,000+ teleoperation
+        episodes and deployed ACT policies for autonomous assembly. Next, I want to study how learned policies can use
+        force-torque data for contact-rich manipulation with dexterous hands, in a robotics master's or PhD from Fall 2028.
       </p>
       <ul class="actions">
         <li><a class="btn btn-primary" href={resume}>Resume (PDF)</a></li>
-        <li><a class="btn" href="mailto:e1070578@u.nus.edu">e1070578@u.nus.edu</a></li>
+        <li><a class="btn" href="mailto:e1070578@u.nus.edu">Email</a></li>
         <li><a class="btn" href="https://linkedin.com/in/hyunwook-park-ee/">LinkedIn</a></li>
         <li><a class="btn" href="https://github.com/Ian-Spangler">GitHub</a></li>
       </ul>
     </div>
-    <figure class="hero-fig">
-      <Image src={hero} alt="The humanoid robot I worked on at A*STAR ARTC, between three assembly workstations, with a dexterous hand and a parallel gripper." widths={[480, 800, 1200]} sizes="(min-width: 900px) 480px, 100vw" loading="eager" />
-      <figcaption><span class="mono">Fig. 1</span> Mobile-base humanoid with a dexterous hand and a gripper, in the three-station assembly cell I worked on at A*STAR ARTC (2026).</figcaption>
-    </figure>
   </section>
 
   <section id="projects" aria-labelledby="h-projects">
-    <h2 id="h-projects"><span class="num">01</span> Featured projects</h2>
-    <fieldset class="filter">
-      <legend class="visually-hidden">Filter projects</legend>
-      <input type="radio" name="f" id="f-all" value="all" checked /><label for="f-all">All</label>
-      <input type="radio" name="f" id="f-work" value="workplace" /><label for="f-work">Workplace</label>
-      <input type="radio" name="f" id="f-pa" value="personal-academic" /><label for="f-pa">Personal / Academic</label>
-    </fieldset>
-    <div class="cards">
-      {projects.map((p) => <ProjectCard project={p} />)}
+    <div class="section-head">
+      <h2 id="h-projects">Projects</h2>
+      <fieldset class="filter">
+        <legend class="visually-hidden">Filter projects</legend>
+        <input type="radio" name="f" id="f-all" value="all" checked /><label for="f-all">All</label>
+        <input type="radio" name="f" id="f-work" value="workplace" /><label for="f-work">Workplace</label>
+        <input type="radio" name="f" id="f-pa" value="personal-academic" /><label for="f-pa">Personal / academic</label>
+      </fieldset>
     </div>
+    <ProjectCard project={lead} variant="lead" />
+    <div class="cards">{cards.map((p) => <ProjectCard project={p} variant="card" />)}</div>
+    {lines.length > 0 && <ul class="lines">{lines.map((p) => <ProjectCard project={p} variant="line" />)}</ul>}
   </section>
 
   <section id="experience" aria-labelledby="h-exp">
-    <h2 id="h-exp"><span class="num">02</span> Experience</h2>
+    <h2 id="h-exp">Experience</h2>
     <Entries entries={experience} />
-  </section>
-
-  <section id="education" aria-labelledby="h-edu">
-    <h2 id="h-edu"><span class="num">03</span> Education</h2>
-    <Entries entries={education} />
-  </section>
-
-  <section id="certificates" aria-labelledby="h-cert">
-    <h2 id="h-cert"><span class="num">04</span> Certificates</h2>
-    <ul class="certs">
-      {certificates.map(({ data: c }) => (
-        <li>
-          <h3>{c.url ? <a href={c.url}>{c.title}</a> : c.title}</h3>
-          <p class="muted">{c.issuer} · {c.date}</p>
-          {c.credentialId && <p class="mono small">Credential ID: {c.credentialId}</p>}
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section id="skills" aria-labelledby="h-skills">
-    <h2 id="h-skills"><span class="num">05</span> Skills</h2>
-    <dl class="skills">
-      {skills.map(({ data: s }) => (<><dt>{s.group}</dt><dd>{s.items}</dd></>))}
-    </dl>
-  </section>
-
-  <section id="volunteering" aria-labelledby="h-vol">
-    <h2 id="h-vol"><span class="num">06</span> Volunteering</h2>
+    <h3 class="subhead">Volunteering</h3>
     <Entries entries={volunteering} />
   </section>
 
-  <section id="contact" aria-labelledby="h-contact">
-    <h2 id="h-contact"><span class="num">07</span> Contact</h2>
-    <p>The best way to reach me is email. I'm happy to talk about research internships and graduate positions in robot learning.</p>
-    <ul class="actions">
-      <li><a class="btn btn-primary" href="mailto:e1070578@u.nus.edu">e1070578@u.nus.edu</a></li>
-      <li><a class="btn" href="https://linkedin.com/in/hyunwook-park-ee/">LinkedIn</a></li>
-      <li><a class="btn" href="https://github.com/Ian-Spangler">GitHub</a></li>
-      <li><a class="btn" href={resume}>Resume (PDF)</a></li>
-    </ul>
+  <section class="two-col" aria-label="Education and certificates">
+    <div id="education">
+      <h2>Education</h2>
+      <Entries entries={education} stacked />
+    </div>
+    <div id="certificates">
+      <h2>Certificates</h2>
+      <ul class="certs">
+        {certificates.map(({ data: c }) => (
+          <li>
+            <h3>{c.url ? <a href={c.url}>{c.title}</a> : c.title}</h3>
+            <p class="muted">{c.issuer} · {c.date}</p>
+            {c.credentialId && <p class="small cred">Credential ID {c.credentialId}</p>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills" class="field" aria-labelledby="h-skills">
+    <h2 id="h-skills">Skills</h2>
+    <dl class="skills">
+      {skills.map(({ data: s }) => (<div><dt>{s.group}</dt><dd>{s.items}</dd></div>))}
+    </dl>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="h-contact">
+    <h2 id="h-contact">Contact</h2>
+    <div class="contact-body">
+      <div>
+        <p class="statement">Email is the best way to reach me. I'm happy to talk about research internships and graduate positions in robot learning.</p>
+        <p class="big-link"><a href="mailto:e1070578@u.nus.edu">e1070578@u.nus.edu</a></p>
+      </div>
+      <div class="contact-card">
+        <Image src={headshot} alt="Portrait of Hyunwook Park" width={160} height={160} densities={[1, 2]} class="headshot" />
+        <ul class="actions">
+          <li><a class="btn btn-primary" href={resume}>Resume (PDF)</a></li>
+          <li><a class="btn" href="https://linkedin.com/in/hyunwook-park-ee/">LinkedIn</a></li>
+          <li><a class="btn" href="https://github.com/Ian-Spangler">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
   </section>
 </Base>
