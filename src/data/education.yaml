@@ -1,0 +1,16 @@
+- id: nus
+  title: B.Eng. Electrical Engineering, Specialisation in Robotics, Minor in Applied AI
+  org: National University of Singapore (NUS)
+  place: Singapore
+  period: Aug 2022 – May 2028 (expected)
+  points:
+    - "GPA 4.02 / 5.00. Currently in Year 3."
+    - Leave of absence 2024–2025 for mandatory military service.
+- id: sesac
+  title: "[Intel] Smart AI master"
+  org: Seoul Software Academy (SeSAC), Jongno Campus
+  place: Seoul, South Korea
+  period: 25 Aug – 5 Dec 2025
+  points:
+    - Full-time AI training programme run with the Korea Chamber of Commerce and Industry and Intel. Certificate of completion No. 2025-0130.
+    - Built the service robot and self-driving robocar projects below.

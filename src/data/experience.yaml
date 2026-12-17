@@ -1,0 +1,17 @@
+# Newest first. Each entry needs a unique id. `project` links to src/content/projects/<id>.md
+- id: astar-artc
+  title: Robotics Intern
+  org: A*STAR Advanced Remanufacturing and Technology Centre (ARTC)
+  place: Autonomous Systems & Robotics group · Singapore
+  period: Jun – Dec 2026
+  project: multi-station-assembly
+  points:
+    - Worked on a mobile-base humanoid robot for autonomous multi-station assembly.
+    - Built the ROS 2 stack (drivers, URDF model, MoveIt 2 planning, navigation) that took the robot from scripted motion to autonomous manipulation.
+    - Adapted a full-scale exoskeleton teleoperation system and collected 1,000+ demonstration episodes.
+    - Trained and deployed ACT policies for workpiece pick-and-place, reaching 90% success at trained positions and about 80% at unseen ones.
+- id: military
+  title: Missile Launcher Operator (mandatory military service)
+  org: Republic of Korea Army
+  place: South Korea
+  period: Mar 2024 – Sep 2025

@@ -1,0 +1,15 @@
+- id: programming
+  group: Programming
+  items: Python (main language); C++, C, Java, Assembly (working knowledge, C++ still developing)
+- id: robotics
+  group: Robotics
+  items: ROS 2, Nav2, SLAM, MoveIt 2, ros2_control, URDF, Gazebo
+- id: learning
+  group: Learning & vision
+  items: ACT, imitation learning, LeRobot, OpenCV, YOLO, SAM 3
+- id: tools
+  group: Tools
+  items: Linux, Docker, Git
+- id: languages
+  group: Languages
+  items: Korean (native), English (native / bilingual), Chinese (professional working proficiency)
