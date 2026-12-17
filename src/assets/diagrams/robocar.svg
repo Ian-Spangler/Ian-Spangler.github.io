@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" width="800" height="330" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#1b1d1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1b1d1f"/></marker>
+  </defs>
+  <rect width="800" height="330" fill="#fbfaf7"/>
+  <rect x="12" y="12" width="776" height="306" fill="none" stroke="#6b6f73" stroke-dasharray="5 4"/>
+  <text x="26" y="34" font-weight="700">Raspberry Pi 5 · ROS 2 Humble (on the car, no external link)</text>
+
+  <g stroke="#1b1d1f" fill="#fff">
+    <rect x="30" y="130" width="120" height="56"/>
+    <rect x="200" y="60" width="210" height="80"/>
+    <rect x="200" y="176" width="210" height="80"/>
+    <rect x="460" y="118" width="150" height="80"/>
+    <rect x="660" y="60" width="110" height="44"/>
+    <rect x="660" y="136" width="110" height="44"/>
+    <rect x="660" y="212" width="110" height="44"/>
+    <rect x="460" y="262" width="150" height="36"/>
+  </g>
+  <text x="90" y="155" text-anchor="middle" font-weight="700">Camera</text>
+  <text x="90" y="173" text-anchor="middle" font-size="11">image topic</text>
+
+  <text x="305" y="84" text-anchor="middle" font-weight="700">Lane detection</text>
+  <text x="305" y="103" text-anchor="middle" font-size="11">OpenCV · LAB colour mask</text>
+  <text x="305" y="119" text-anchor="middle" font-size="11">weighted ROIs · contour centre</text>
+
+  <text x="305" y="200" text-anchor="middle" font-weight="700">Object detection</text>
+  <text x="305" y="219" text-anchor="middle" font-size="11">YOLOv5s → ONNX (CPU)</text>
+  <text x="305" y="235" text-anchor="middle" font-size="11">signs · lights · crosswalk</text>
+
+  <text x="535" y="144" text-anchor="middle" font-weight="700">Self-driving</text>
+  <text x="535" y="163" text-anchor="middle" font-size="11">state machines</text>
+  <text x="535" y="179" text-anchor="middle" font-size="11">P-control + EMA</text>
+
+  <text x="715" y="87" text-anchor="middle">Mecanum wheels</text>
+  <text x="715" y="163" text-anchor="middle">LEDs</text>
+  <text x="715" y="239" text-anchor="middle">LCD</text>
+  <text x="535" y="285" text-anchor="middle">Start button</text>
+
+  <g stroke="#1b1d1f" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <path d="M150 150 L175 150 L175 100 L198 100"/>
+    <path d="M150 166 L175 166 L175 216 L198 216"/>
+    <path d="M410 100 L435 100 L435 145 L458 145"/>
+    <path d="M410 216 L435 216 L435 171 L458 171"/>
+    <path d="M610 140 L635 140 L635 82 L658 82"/>
+    <path d="M610 158 L658 158"/>
+    <path d="M610 176 L635 176 L635 234 L658 234"/>
+    <path d="M535 262 L535 200"/>
+  </g>
+  <text x="440" y="96" font-size="11" fill="#55595d" text-anchor="start">lane centre</text>
+  <text x="440" y="232" font-size="11" fill="#55595d">detections</text>
+  <text x="612" y="130" font-size="11" fill="#55595d">Twist</text>
+</svg>

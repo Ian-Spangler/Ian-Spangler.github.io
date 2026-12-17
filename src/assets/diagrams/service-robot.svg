@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="860" height="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#1b1d1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1b1d1f"/></marker>
+  </defs>
+  <rect width="860" height="400" fill="#fbfaf7"/>
+
+  <!-- Robot -->
+  <rect x="12" y="12" width="300" height="340" fill="none" stroke="#6b6f73" stroke-dasharray="5 4"/>
+  <text x="26" y="34" font-weight="700">Robot · ROS 2 in Docker</text>
+  <g stroke="#1b1d1f" fill="#fff">
+    <rect x="30" y="52" width="264" height="50"/>
+    <rect x="30" y="250" width="264" height="44"/>
+  </g>
+  <g stroke="#b4460f" stroke-width="2" fill="#fdf1e8">
+    <rect x="30" y="122" width="264" height="50"/>
+    <rect x="30" y="190" width="264" height="44"/>
+  </g>
+  <text x="162" y="74" text-anchor="middle" font-weight="700">Sensors</text>
+  <text x="162" y="92" text-anchor="middle" font-size="11">2D LiDAR · webcam · microphone</text>
+  <text x="162" y="144" text-anchor="middle" font-weight="700">SLAM + Nav2</text>
+  <text x="162" y="162" text-anchor="middle" font-size="11">mapping · localisation · DWB</text>
+  <text x="162" y="217" text-anchor="middle" font-weight="700">ros2_control → mecanum base</text>
+  <text x="162" y="277" text-anchor="middle">Speaker · face screen</text>
+
+  <!-- Link -->
+  <g stroke="#b4460f" stroke-width="2" fill="none" marker-end="url(#a)" marker-start="url(#a)">
+    <path d="M316 180 L544 180"/>
+  </g>
+  <text x="430" y="150" text-anchor="middle" font-weight="700" fill="#b4460f">Edge-server offloading</text>
+  <text x="430" y="168" text-anchor="middle" font-size="11">ROS 2 topics · same ROS_DOMAIN_ID</text>
+  <text x="430" y="200" text-anchor="middle" font-size="11">audio · images · text · robot state</text>
+
+  <!-- Server -->
+  <rect x="548" y="12" width="300" height="340" fill="none" stroke="#6b6f73" stroke-dasharray="5 4"/>
+  <text x="562" y="34" font-weight="700">Edge server · ROS 2 in Docker</text>
+  <g stroke="#1b1d1f" fill="#fff">
+    <rect x="566" y="52" width="264" height="104"/>
+    <rect x="566" y="172" width="264" height="56"/>
+  </g>
+  <rect x="566" y="244" width="264" height="50" stroke="#b4460f" stroke-width="2" fill="#fdf1e8"/>
+  <text x="698" y="74" text-anchor="middle" font-weight="700">Voice pipeline</text>
+  <text x="698" y="94" text-anchor="middle" font-size="11">speech-to-text (Whisper)</text>
+  <text x="698" y="110" text-anchor="middle" font-size="11">→ intent (BERT)</text>
+  <text x="698" y="126" text-anchor="middle" font-size="11">→ answer (LLM, OpenAI API)</text>
+  <text x="698" y="142" text-anchor="middle" font-size="11">→ text-to-speech</text>
+  <text x="698" y="196" text-anchor="middle" font-weight="700">Vision</text>
+  <text x="698" y="214" text-anchor="middle" font-size="11">face recognition · OCR</text>
+  <text x="698" y="266" text-anchor="middle" font-weight="700">Web monitoring GUI</text>
+  <text x="698" y="284" text-anchor="middle" font-size="11">robot state → JSON → Streamlit</text>
+
+  <!-- Legend -->
+  <rect x="12" y="366" width="18" height="14" stroke="#b4460f" stroke-width="2" fill="#fdf1e8"/>
+  <text x="38" y="378">my work</text>
+  <rect x="120" y="366" width="18" height="14" stroke="#1b1d1f" fill="#fff"/>
+  <text x="146" y="378">teammates' work</text>
+  <text x="848" y="378" text-anchor="end" font-size="11" fill="#55595d">Hailo-8 NPU tried for on-robot inference; not deployed</text>
+</svg>
