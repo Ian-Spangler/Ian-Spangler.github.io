@@ -27,4 +27,3 @@ Facts that are missing or need checking. Nothing here is on the site yet.
 - Safety-helmet detection project: a two-day project, not robotics, and its precision figures differ between your portfolio PDF and the repo README.
 
 ## Before going live
-- [ ] In GitHub **Settings → Pages**, set the source to **GitHub Actions**.
