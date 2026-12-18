@@ -189,7 +189,7 @@ figcaption, .caption { font-size: var(--t-small); color: var(--muted); margin: 0
 .prose em:only-child { color: var(--muted); }
 .project > section { margin-top: 3rem; }
 .project > section > h2 { font-size: var(--t-lead); }
-.media { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; align-items: start; }
+.media { display: grid; grid-template-columns: 1fr; gap: 2rem; }
 .media figure { margin: 0; }
 .media img, .media video { width: 100%; background: #000; }
 .links { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; font-weight: 600; }
@@ -200,11 +200,13 @@ figcaption, .caption { font-size: var(--t-small); color: var(--muted); margin: 0
 
 /* YouTube facade */
 .yt-link { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
-.yt-vertical .yt-link, .yt-vertical iframe { aspect-ratio: 9 / 16; max-height: 560px; margin-inline: auto; }
 .yt-link img { width: 100%; height: 100%; object-fit: cover; }
 .yt-play { position: absolute; inset: 0; margin: auto; width: 68px; height: 48px; display: grid; place-items: center; background: rgba(0, 0, 0, 0.78); color: #fff; font-size: 1.1rem; transition: background-color 0.15s; }
 .yt-link:hover .yt-play, .yt-link:focus-visible .yt-play { background: var(--accent); }
-.yt iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.yt iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+/* Shorts: size by height so the 9:16 frame keeps its shape */
+.yt-vertical .yt-link, .yt-vertical iframe { aspect-ratio: 9 / 16; width: min(100%, calc(80vh * 9 / 16)); margin-inline: auto; }
+.yt-vertical figcaption { text-align: center; }
 
 .notfound { padding-top: var(--gap); min-height: 60vh; }
 
