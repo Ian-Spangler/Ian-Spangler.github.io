@@ -20,8 +20,8 @@ youtube:
   - id: tzHpXOOdQ9A
     title: Medi-Buddy user interface
 links:
-  - label: Robot code (team repository)
-    url: https://github.com/Baby-Pup/Medi-Buddy
+  - label: Robot code (my branch of the team repository)
+    url: https://github.com/Baby-Pup/Medi-Buddy/tree/ian
 ---
 
 ## Problem
