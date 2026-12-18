@@ -20,7 +20,7 @@ youtube:
   - id: tzHpXOOdQ9A
     title: Medi-Buddy user interface
 links:
-  - label: Robot code (my branch of the team repository)
+  - label: Robot code (team repository)
     url: https://github.com/Baby-Pup/Medi-Buddy/tree/ian
 ---
 

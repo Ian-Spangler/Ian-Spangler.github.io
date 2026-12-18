@@ -20,7 +20,7 @@ youtube:
   - id: tzHpXOOdQ9A
     title: Medi-Buddy 사용자 인터페이스
 links:
-  - label: 로봇 코드 (팀 저장소의 제 브랜치)
+  - label: 로봇 코드 (팀 저장소)
     url: https://github.com/Baby-Pup/Medi-Buddy/tree/ian
 ---
 
